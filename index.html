@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>AIA Craft Co. | Yaratıcı Bir Mola</title>
+
+  <style>
+    :root {
+      --background: #f8f6ef;
+      --card: #fffefa;
+      --green: #314b39;
+      --text: #29372e;
+      --muted: #637269;
+      --accent: #c57457;
+      --border: #dce2d7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .announcement {
+      padding: 10px 20px;
+      background: #e4eadd;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    .container {
+      width: min(1150px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .logo {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-link {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 60px 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 20px;
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 7vw, 70px);
+      font-weight: normal;
+      line-height: 1.05;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: normal;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: #253b2c;
+    }
+
+    .secondary-button {
+      padding: 10px 0;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .kits-section {
+      padding: 35px 0 70px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 10px 0;
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: normal;
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .photo-area {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      min-height: 220px;
+      background: #e8ede4;
+    }
+
+    .photo-area img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #f0f2ec;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      grid-column: 1 / -1;
+      padding: 20px;
+      color: #758176;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      padding: 24px;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 12px 0 8px;
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: normal;
+    }
+
+    .description {
+      min-height: 55px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .price {
+      margin: 18px 0 0;
+      font-family: Georgia, serif;
+      font-size: 36px;
+    }
+
+    .price-note {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card ul {
+      flex-grow: 1;
+      margin: 0 0 20px;
+      padding-left: 20px;
+    }
+
+    .card li {
+      padding: 4px 0;
+      font-size: 14px;
+    }
+
+    .card .button {
+      width: 100%;
+    }
+
+    .photo-picker {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .photo-picker label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .photo-picker input {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .photo-picker p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .disclosure,
+    .info-box {
+      padding: 20px;
+      border: 1px solid #e3d9c9;
+      border-radius: 10px;
+      background: #f2eee5;
+      font-size: 14px;
+    }
+
+    .disclosure {
+      margin-bottom: 55px;
+    }
+
+    .disclosure strong,
+    .info-box strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* CHECKOUT PAGE */
+
+    .checkout-page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 0 70px;
+    }
+
+    .checkout-heading {
+      margin-bottom: 30px;
+    }
+
+    .checkout-heading p {
+      color: var(--muted);
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .checkout-card,
+    .order-card,
+    .success-card {
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .checkout-card h3,
+    .order-card h3 {
+      margin: 0 0 18px;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
+    }
+
+    .checkout-card h3:not(:first-child) {
+      margin-top: 30px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #bdc9bd;
+      border-radius: 6px;
+      background: white;
+      color: var(--text);
+      font: inherit;
+    }
+
+    .field input[readonly] {
+      background: #f1f3ef;
+      color: #65736a;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-note {
+      margin: 10px 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .checkout-button {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-row.total {
+      border-bottom: 0;
+      font-weight: bold;
+    }
+
+    .order-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .success-card {
+      max-width: 650px;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    .success-card p {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 25px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-area img {
+        height: 270px;
+      }
+
+      .description {
+        min-height: auto;
+      }
+
+      .hero {
+        padding: 40px 0 50px;
+      }
+
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .photo-area img {
+        height: 190px;
+      }
+
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    DERS PROJESİ · KONSEPT TESTİ · ÖDEME ALINMAZ
+  </div>
+
+  <div class="container">
+
+    <header>
+
+      <a class="logo" href="#" id="logo-link">
+        AIA <span>✳</span> Craft Co.
+      </a>
+
+      <a class="header-link" href="#kits" id="header-kits-link">
+        KİTLERİ İNCELE ↗
+      </a>
+
+    </header>
+
+    <!-- MAIN STORE PAGE -->
+
+    <main id="store-page">
+
+      <section class="hero">
+
+        <div class="eyebrow">
+          Kendine ayırdığın zaman
+        </div>
+
+        <h1>
+          Yavaşla. Üret. <em>Keyif al.</em>
+        </h1>
+
+        <p>
+          Malzeme arama telaşı olmadan evinin rahatlığında
+          kendine yaratıcı bir mola ver. Sana uygun kiti seç
+          ve kendi ellerinle bir şeyler üret.
+        </p>
+
+        <a class="button" href="#kits">
+          Kitleri keşfet ↗
+        </a>
+
+      </section>
+
+      <section class="kits-section" id="kits">
+
+        <div class="section-heading">
+
+          <div class="eyebrow">
+            AIA Craft Co. koleksiyonu
+          </div>
+
+          <h2>Yaratıcı molanı seç</h2>
+
+          <p>
+            Üç farklı kit, kendi zamanında yaşayabileceğin
+            yaratıcı bir deneyim.
+          </p>
+
+        </div>
+
+        <div class="cards">
+
+          <!-- 1. SERAMIK KITI -->
+
+          <article class="card">
+
+            <div class="photo-area" id="pottery-photos">
+
+              <div class="photo-placeholder">
+                Seramik kiti fotoğrafları burada görünecek.
+              </div>
+
+            </div>
+
+            <div class="card-content">
+
+              <div class="tag">
+                Mindful Pottery Kit
+              </div>
+
+              <h3>Seramik Kiti</h3>
+
+              <p class="description">
+                Havayla kuruyan kille kendi dekoratif
+                tabağını tasarla.
+              </p>
+
+              <div class="price">1.150 ₺</div>
+
+              <p class="price-note">
+                Konsept test fiyatı
+              </p>
+
+              <ul>
+                <li>Havayla kuruyan kil</li>
+                <li>Şekillendirme araçları</li>
+                <li>Adım adım rehber</li>
+                <li>Başlangıç seviyesine uygun proje</li>
+              </ul>
+
+              <button
+                class="button kit-button"
+                type="button"
+                data-kit="Seramik Kiti"
+                data-price="1.150 ₺"
+              >
+                1.150 ₺ — Kiti seç ↗
+              </button>
+
+              <div class="photo-picker">
+
+                <label for="pottery-input">
+                  Seramik kiti fotoğraflarını seç
+                </label>
+
+                <input
+                  type="file"
+                  id="pottery-input"
+                  accept="image/*"
+                  multiple
+                >
+
+                <p>
+                  Bu kite ait en fazla 2 fotoğraf seç.
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- 2. ORGU KITI -->
+
+          <article class="card">
+
+            <div class="photo-area" id="knitting-photos">
+
+              <div class="photo-placeholder">
+                Örgü kiti fotoğrafları burada görünecek.
+              </div>
+
+            </div>
+
+            <div class="card-content">
+
+              <div class="tag">
+                Chunky Knit Kit
+              </div>
+
+              <h3>Örgü Kiti</h3>
+
+              <p class="description">
+                Parmak örgüsüyle yumuşak bardak altlıkları oluştur.
+              </p>
+
+              <div class="price">650 ₺</div>
+
+              <p class="price-note">
+                Konsept test fiyatı
+              </p>
+
+              <ul>
+                <li>Kalın örgü ipi</li>
+                <li>Başlangıç seviyesine uygun proje</li>
+                <li>Adım adım rehber</li>
+                <li>Evde yaratıcı bir deneyim</li>
+              </ul>
+
+              <button
+                class="button kit-button"
+                type="button"
+                data-kit="Örgü Kiti"
+                data-price="650 ₺"
+              >
+                650 ₺ — Kiti seç ↗
+              </button>
+
+              <div class="photo-picker">
+
+                <label for="knitting-input">
+                  Örgü kiti fotoğraflarını seç
+                </label>
+
+                <input
+                  type="file"
+                  id="knitting-input"
+                  accept="image/*"
+                  multiple
+                >
+
+                <p>
+                  Bu kite ait en fazla 2 fotoğraf seç.
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- 3. BOYAMA KITI -->
+
+          <article class="card">
+
+            <div class="photo-area" id="painting-photos">
+
+              <div class="photo-placeholder">
+                Boyama kiti fotoğrafları burada görünecek.
+              </div>
+
+            </div>
+
+            <div class="card-content">
+
+              <div class="tag">
+                Unwind &amp; Paint Kit
+              </div>
+
+              <h3>İki Kişilik Boyama Kiti</h3>
+
+              <p class="description">
+                Bir arkadaşınla veya partnerinle evde yaratıcı
+                bir boyama molası ver.
+              </p>
+
+              <div class="price">850 ₺</div>
+
+              <p class="price-note">
+                Konsept test fiyatı
+              </p>
+
+              <ul>
+                <li>İki kişilik boyama deneyimi</li>
+                <li>Başlangıç seviyesine uygun proje</li>
+                <li>Adım adım rehber</li>
+                <li>Evde birlikte yaratıcı zaman</li>
+              </ul>
+
+              <button
+                class="button kit-button"
+                type="button"
+                data-kit="İki Kişilik Boyama Kiti"
+                data-price="850 ₺"
+              >
+                850 ₺ — Kiti seç ↗
+              </button>
+
+              <div class="photo-picker">
+
+                <label for="painting-input">
+                  Boyama kiti fotoğraflarını seç
+                </label>
+
+                <input
+                  type="file"
+                  id="painting-input"
+                  accept="image/*"
+                  multiple
+                >
+
+                <p>
+                  Bu kite ait en fazla 2 fotoğraf seç.
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="disclosure">
+
+        <strong>Bu sayfa hakkında</strong>
+
+        Bu sayfa bir ders projesi kapsamında hazırlanmış bir
+        konsept testidir. Kitler henüz satışta değildir.
+        Hiçbir ödeme alınmaz ve gerçek kart bilgisi istenmez.
+
+      </section>
+
+    </main>
+
+    <!-- CHECKOUT PAGE -->
+
+    <section
+      class="checkout-page"
+      id="checkout-page"
+      hidden
+    >
+
+      <button
+        class="secondary-button"
+        id="back-to-store"
+        type="button"
+      >
+        ← Kitlere geri dön
+      </button>
+
+      <div class="checkout-heading">
+
+        <div class="eyebrow">
+          AIA Craft Co. · Konsept testi
+        </div>
+
+        <h2>İletişim ve ödeme sayfası</h2>
+
+        <p>
+          Bu sayfa yalnızca alışveriş deneyimini test etmek içindir.
+          Gerçek bir sipariş oluşturulmaz.
+        </p>
+
+      </div>
+
+      <div class="checkout-layout">
+
+        <!-- CONTACT AND DEMO PAYMENT FORM -->
+
+        <div class="checkout-card">
+
+          <form id="checkout-form">
+
+            <h3>İletişim bilgileri</h3>
+
+            <div class="field">
+
+              <label for="customer-name">
+                Ad ve soyad
+              </label>
+
+              <input
+                type="text"
+                id="customer-name"
+                name="customer-name"
+                placeholder="Adınız ve soyadınız"
+                autocomplete="name"
+                required
+              >
+
+            </div>
+
+            <div class="field">
+
+              <label for="customer-email">
+                E-posta adresi
+              </label>
+
+              <input
+                type="email"
+                id="customer-email"
+                name="customer-email"
+                placeholder="ornek@eposta.com"
+                autocomplete="email"
+                required
+              >
+
+            </div>
+
+            <div class="field">
+
+              <label for="customer-phone">
+                Telefon numarası
+              </label>
+
+              <input
+                type="tel"
+                id="customer-phone"
+                name="customer-phone"
+                placeholder="05XX XXX XX XX"
+                autocomplete="tel"
+              >
+
+            </div>
+
+            <p class="form-note">
+              Bu ön izleme sürümünde iletişim bilgilerin hiçbir
+              sunucuya gönderilmez veya kaydedilmez.
+            </p>
+
+            <h3>Ödeme bilgileri — örnek</h3>
+
+            <div class="info-box">
+
+              <strong>Gerçek kart bilgisi girmeyin</strong>
+
+              Aşağıdaki bilgiler yalnızca tasarım örneğidir.
+              Alanlar değiştirilemez ve hiçbir ödeme alınmaz.
+
+            </div>
+
+            <div class="field" style="margin-top: 18px;">
+
+              <label for="demo-card-name">
+                Kart üzerindeki isim
+              </label>
+
+              <input
+                type="text"
+                id="demo-card-name"
+                value="ÖRNEK KULLANICI"
+                readonly
+                autocomplete="off"
+              >
+
+            </div>
+
+            <div class="field">
+
+              <label for="demo-card-number">
+                Kart numarası
+              </label>
+
+              <input
+                type="text"
+                id="demo-card-number"
+                value="0000 0000 0000 0000"
+                readonly
+                autocomplete="off"
+              >
+
+            </div>
+
+            <div class="field-row">
+
+              <div class="field">
+
+                <label for="demo-expiry">
+                  Son kullanma tarihi
+                </label>
+
+                <input
+                  type="text"
+                  id="demo-expiry"
+                  value="AA / YY"
+                  readonly
+                  autocomplete="off"
+                >
+
+              </div>
+
+              <div class="field">
+
+                <label for="demo-security-code">
+                  Güvenlik kodu
+                </label>
+
+                <input
+                  type="text"
+                  id="demo-security-code"
+                  value="000"
+                  readonly
+                  autocomplete="off"
+                >
+
+              </div>
+
+            </div>
+
+            <button
+              class="button checkout-button"
+              type="submit"
+            >
+              Testi tamamla — ödeme yok
+            </button>
+
+            <p class="form-note">
+              Bu düğme yalnızca testin tamamlandığını gösterir.
+              Satın alma veya ödeme işlemi gerçekleştirmez.
+            </p>
+
+          </form>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+
+        <aside class="order-card">
+
+          <h3>Seçim özeti</h3>
+
+          <div class="order-row">
+
+            <span>Seçilen kit</span>
+
+            <strong id="order-kit">
+              —
+            </strong>
+
+          </div>
+
+          <div class="order-row">
+
+            <span>Konsept test fiyatı</span>
+
+            <strong id="order-price">
+              —
+            </strong>
+
+          </div>
+
+          <div class="order-row total">
+
+            <span>Bugün alınacak ödeme</span>
+
+            <strong>0 ₺</strong>
+
+          </div>
+
+          <p class="order-note">
+            Ürünler henüz satışta değildir. Fiyat yalnızca
+            konsept testi için gösterilmektedir.
+          </p>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <!-- COMPLETION PAGE -->
+
+    <section
+      class="success-card"
+      id="success-page"
+      hidden
+    >
+
+      <div class="eyebrow">
+        Teşekkürler
+      </div>
+
+      <h2>Test tamamlandı 💛</h2>
+
+      <p id="success-message"></p>
+
+      <p>
+        Bu yalnızca bir konsept testiydi. Sipariş oluşturulmadı,
+        ödeme alınmadı ve iletişim bilgileriniz kaydedilmedi.
+      </p>
+
+      <button
+        class="button"
+        id="return-to-store"
+        type="button"
+      >
+        Kitlere geri dön
+      </button>
+
+    </section>
+
+    <footer>
+      © AIA Craft Co. · Ders projesi konsepti
+    </footer>
+
+  </div>
+
+  <script>
+    /*
+      PAGE ELEMENTS
+    */
+
+    const storePage = document.getElementById("store-page");
+    const checkoutPage = document.getElementById("checkout-page");
+    const successPage = document.getElementById("success-page");
+
+    const kitButtons = document.querySelectorAll(".kit-button");
+
+    const orderKit = document.getElementById("order-kit");
+    const orderPrice = document.getElementById("order-price");
+
+    const checkoutForm = document.getElementById("checkout-form");
+    const successMessage = document.getElementById("success-message");
+
+    const backToStoreButton =
+      document.getElementById("back-to-store");
+
+    const returnToStoreButton =
+      document.getElementById("return-to-store");
+
+    const logoLink = document.getElementById("logo-link");
+
+    const headerKitsLink =
+      document.getElementById("header-kits-link");
+
+    let selectedKitName = "";
+    let selectedKitPrice = "";
+
+    /*
+      PAGE NAVIGATION
+    */
+
+    function showStore() {
+      storePage.hidden = false;
+      checkoutPage.hidden = true;
+      successPage.hidden = true;
+
+      window.scrollTo(0, 0);
+    }
+
+    function showCheckout() {
+      storePage.hidden = true;
+      checkoutPage.hidden = false;
+      successPage.hidden = true;
+
+      window.scrollTo(0, 0);
+    }
+
+    function showSuccess() {
+      storePage.hidden = true;
+      checkoutPage.hidden = true;
+      successPage.hidden = false;
+
+      window.scrollTo(0, 0);
+    }
+
+    /*
+      KIT SELECTION
+
+      Each button sends its own kit name and price
+      to the checkout summary.
+    */
+
+    kitButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        selectedKitName = button.dataset.kit;
+        selectedKitPrice = button.dataset.price;
+
+        orderKit.textContent = selectedKitName;
+        orderPrice.textContent = selectedKitPrice;
+
+        showCheckout();
+      });
+    });
+
+    /*
+      COMPLETE THE DEMO
+
+      No information is sent to a server.
+      No payment is created or processed.
+    */
+
+    checkoutForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      successMessage.textContent =
+        "Seçtiğiniz ürün: " +
+        selectedKitName +
+        " · Gösterilen test fiyatı: " +
+        selectedKitPrice;
+
+      // Clear contact fields from the form after completion.
+      checkoutForm.reset();
+
+      showSuccess();
+    });
+
+    /*
+      RETURN BUTTONS
+    */
+
+    backToStoreButton.addEventListener("click", showStore);
+
+    returnToStoreButton.addEventListener("click", showStore);
+
+    logoLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      showStore();
+    });
+
+    headerKitsLink.addEventListener("click", function (event) {
+      if (storePage.hidden) {
+        event.preventDefault();
+
+        showStore();
+
+        document
+          .getElementById("kits")
+          .scrollIntoView();
+      }
+    });
+
+    /*
+      PHOTO SELECTORS
+
+      Each selector controls only its own kit card.
+      Select up to two photos for each product.
+    */
+
+    function connectPhotoPicker(inputId, photoAreaId, kitName) {
+      const input = document.getElementById(inputId);
+      const photoArea = document.getElementById(photoAreaId);
+
+      let currentPhotoUrls = [];
+
+      input.addEventListener("change", function () {
+        // Release previous preview images.
+        currentPhotoUrls.forEach(function (url) {
+          URL.revokeObjectURL(url);
+        });
+
+        currentPhotoUrls = [];
+        photoArea.innerHTML = "";
+
+        const files = Array.from(input.files).slice(0, 2);
+
+        if (files.length === 0) {
+          const placeholder = document.createElement("div");
+
+          placeholder.className = "photo-placeholder";
+          placeholder.textContent =
+            kitName + " fotoğrafları burada görünecek.";
+
+          photoArea.appendChild(placeholder);
+          return;
+        }
+
+        files.forEach(function (file, index) {
+          if (!file.type.startsWith("image/")) {
+            return;
+          }
+
+          const imageUrl = URL.createObjectURL(file);
+
+          currentPhotoUrls.push(imageUrl);
+
+          const image = document.createElement("img");
+
+          image.src = imageUrl;
+
+          image.alt =
+            kitName + " fotoğrafı " + (index + 1);
+
+          photoArea.appendChild(image);
+        });
+      });
+    }
+
+    connectPhotoPicker(
+      "pottery-input",
+      "pottery-photos",
+      "Seramik Kiti"
+    );
+
+    connectPhotoPicker(
+      "knitting-input",
+      "knitting-photos",
+      "Örgü Kiti"
+    );
+
+    connectPhotoPicker(
+      "painting-input",
+      "painting-photos",
+      "Boyama Kiti"
+    );
+  </script>
+
+</body>
+</html>
