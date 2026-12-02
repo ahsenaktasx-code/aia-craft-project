@@ -1232,5 +1232,348 @@
     );
   </script>
 
+<!-- AIA MOCK-SALE TRACKING AND EMAIL SIGNUP -->
+
+<script>
+  /*
+    SETUP: REPLACE THESE TWO VALUES
+
+    1. Replace G-XXXXXXXXXX with your Google Analytics
+       Measurement ID.
+
+    2. Replace PASTE_GOOGLE_FORM_LINK_HERE with the
+       responder link from your published Google Form.
+
+    Keep the quotation marks.
+  */
+
+  const AIA_MEASUREMENT_ID = "G-N0Y0SWKR5Y";
+
+  const AIA_SIGNUP_FORM_URL =
+    "PASTE_GOOGLE_FORM_LINK_HERE";
+
+
+  /*
+    TRACKING STATE
+
+    Analytics is not loaded until a visitor chooses
+    to allow it.
+  */
+
+  let aiaAnalyticsAllowed = false;
+  let aiaPriceViewRecorded = false;
+  let aiaPricesVisible = false;
+
+
+  /*
+    SEND AN EVENT
+
+    Only product and interaction information is sent.
+    Names, email addresses, phone numbers, and payment
+    information are not sent to Google Analytics.
+  */
+
+  function aiaTrackEvent(eventName) {
+    if (
+      aiaAnalyticsAllowed &&
+      typeof window.gtag === "function"
+    ) {
+      window.gtag("event", eventName);
+    }
+  }
+
+
+  /*
+    LOAD GOOGLE ANALYTICS AFTER PERMISSION
+  */
+
+  function aiaStartAnalytics() {
+    if (aiaAnalyticsAllowed) {
+      return;
+    }
+
+    if (
+      AIA_MEASUREMENT_ID === "G-XXXXXXXXXX" ||
+      !AIA_MEASUREMENT_ID.startsWith("G-")
+    ) {
+      alert(
+        "Google Analytics Measurement ID henüz eklenmedi."
+      );
+      return;
+    }
+
+    aiaAnalyticsAllowed = true;
+
+    window.dataLayer = window.dataLayer || [];
+
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+
+    window.gtag("js", new Date());
+
+    window.gtag("config", AIA_MEASUREMENT_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    const googleTag = document.createElement("script");
+
+    googleTag.async = true;
+
+    googleTag.src =
+      "https://www.googletagmanager.com/gtag/js?id=" +
+      encodeURIComponent(AIA_MEASUREMENT_ID);
+
+    document.head.appendChild(googleTag);
+
+    // If the prices are already visible when permission
+    // is given, record the view at that point.
+    if (aiaPricesVisible) {
+      aiaRecordPriceView();
+    }
+  }
+
+
+  /*
+    RECORD THE PRICE-SECTION VIEW ONCE PER PAGE LOAD
+  */
+
+  function aiaRecordPriceView() {
+    if (
+      !aiaAnalyticsAllowed ||
+      aiaPriceViewRecorded
+    ) {
+      return;
+    }
+
+    aiaPriceViewRecorded = true;
+
+    aiaTrackEvent("price_options_viewed");
+  }
+
+
+  /*
+    ADD AN ANALYTICS CHOICE
+
+    Visitors can allow or decline analytics.
+    The choice is asked again on a fresh page load.
+  */
+
+  const aiaNotice = document.createElement("div");
+
+  aiaNotice.style.background = "#f2eee5";
+  aiaNotice.style.borderBottom = "1px solid #e3d9c9";
+  aiaNotice.style.padding = "14px 20px";
+  aiaNotice.style.textAlign = "center";
+  aiaNotice.style.fontSize = "14px";
+
+  const aiaNoticeText = document.createElement("p");
+
+  aiaNoticeText.textContent =
+    "Bu ders projesi, site kullanımını anlamak için " +
+    "Google Analytics kullanmak istiyor. " +
+    "Katılım isteğe bağlıdır.";
+
+  aiaNoticeText.style.margin = "0 0 10px";
+
+  const aiaAllowButton = document.createElement("button");
+
+  aiaAllowButton.type = "button";
+  aiaAllowButton.textContent = "Analize izin ver";
+  aiaAllowButton.style.margin = "4px";
+  aiaAllowButton.style.padding = "8px 14px";
+  aiaAllowButton.style.cursor = "pointer";
+
+  const aiaDeclineButton = document.createElement("button");
+
+  aiaDeclineButton.type = "button";
+  aiaDeclineButton.textContent = "Reddet";
+  aiaDeclineButton.style.margin = "4px";
+  aiaDeclineButton.style.padding = "8px 14px";
+  aiaDeclineButton.style.cursor = "pointer";
+
+  aiaNotice.appendChild(aiaNoticeText);
+  aiaNotice.appendChild(aiaAllowButton);
+  aiaNotice.appendChild(aiaDeclineButton);
+
+  document.body.prepend(aiaNotice);
+
+  aiaAllowButton.addEventListener("click", function () {
+    aiaStartAnalytics();
+
+    // Remove the notice only if setup succeeded.
+    if (aiaAnalyticsAllowed) {
+      aiaNotice.remove();
+    }
+  });
+
+  aiaDeclineButton.addEventListener("click", function () {
+    // No analytics is loaded after declining.
+    aiaNotice.remove();
+  });
+
+
+  /*
+    DETECT WHEN THE KIT SECTION IS VISIBLE
+  */
+
+  const aiaKitSection = document.getElementById("kits");
+
+  if (aiaKitSection && "IntersectionObserver" in window) {
+    const aiaObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          aiaPricesVisible = entry.isIntersecting;
+
+          if (aiaPricesVisible) {
+            aiaRecordPriceView();
+          }
+        });
+      },
+      {
+        threshold: 0.1
+      }
+    );
+
+    aiaObserver.observe(aiaKitSection);
+  }
+
+
+  /*
+    RECORD WHICH KIT BUTTON WAS CLICKED
+
+    These event names do not contain personal information.
+  */
+
+  document
+    .querySelectorAll(".kit-button")
+    .forEach(function (button) {
+      button.addEventListener("click", function () {
+        // Someone clicking a visible kit has viewed
+        // the price section.
+        aiaRecordPriceView();
+
+        const kitName = button.dataset.kit;
+
+        if (kitName === "Seramik Kiti") {
+          aiaTrackEvent("pottery_kit_clicked");
+        } else if (kitName === "Örgü Kiti") {
+          aiaTrackEvent("knitting_kit_clicked");
+        } else if (
+          kitName === "İki Kişilik Boyama Kiti"
+        ) {
+          aiaTrackEvent("painting_kit_clicked");
+        }
+
+        aiaTrackEvent("any_kit_clicked");
+      });
+    });
+
+
+  /*
+    RECORD MOCK CHECKOUT COMPLETION
+
+    This records only the button action.
+    It does not record the entered contact details.
+  */
+
+  const aiaCheckoutForm =
+    document.getElementById("checkout-form");
+
+  if (aiaCheckoutForm) {
+    aiaCheckoutForm.addEventListener("submit", function () {
+      aiaTrackEvent("mock_checkout_completed");
+    });
+  }
+
+
+  /*
+    MAKE CONTACT DETAILS OPTIONAL
+
+    The existing checkout form does not save contact
+    details. The Google Form is the separate signup method.
+  */
+
+  const aiaNameField =
+    document.getElementById("customer-name");
+
+  const aiaEmailField =
+    document.getElementById("customer-email");
+
+  if (aiaNameField) {
+    aiaNameField.required = false;
+  }
+
+  if (aiaEmailField) {
+    aiaEmailField.required = false;
+  }
+
+
+  /*
+    ADD THE GOOGLE FORM LINK TO THE CHECKOUT PAGE
+  */
+
+  const aiaCheckoutCard =
+    document.querySelector(".checkout-card");
+
+  let aiaSignupUrlIsValid = false;
+
+  try {
+    const parsedUrl = new URL(AIA_SIGNUP_FORM_URL);
+
+    aiaSignupUrlIsValid =
+      parsedUrl.protocol === "https:";
+  } catch (error) {
+    aiaSignupUrlIsValid = false;
+  }
+
+  if (aiaCheckoutCard && aiaSignupUrlIsValid) {
+    const signupBox = document.createElement("div");
+
+    signupBox.style.background = "#f1f5ee";
+    signupBox.style.border = "1px solid #dce2d7";
+    signupBox.style.borderRadius = "8px";
+    signupBox.style.padding = "16px";
+    signupBox.style.marginBottom = "24px";
+
+    const signupHeading = document.createElement("strong");
+
+    signupHeading.textContent =
+      "Ürünler hakkında haber almak ister misiniz?";
+
+    const signupText = document.createElement("p");
+
+    signupText.textContent =
+      "İsteğe bağlı kısa formu doldurarak " +
+      "e-posta güncellemelerine kaydolabilirsiniz. " +
+      "Ödeme alınmaz.";
+
+    const signupLink = document.createElement("a");
+
+    signupLink.href = AIA_SIGNUP_FORM_URL;
+    signupLink.target = "_blank";
+    signupLink.rel = "noopener noreferrer";
+
+    signupLink.textContent =
+      "Güncellemeler için formu aç ↗";
+
+    signupLink.style.color = "#314b39";
+    signupLink.style.fontWeight = "bold";
+
+    signupLink.addEventListener("click", function () {
+      aiaTrackEvent("signup_form_opened");
+    });
+
+    signupBox.appendChild(signupHeading);
+    signupBox.appendChild(signupText);
+    signupBox.appendChild(signupLink);
+
+    aiaCheckoutCard.prepend(signupBox);
+  }
+</script>
+
+<!-- END AIA MOCK-SALE TRACKING -->
+
 </body>
 </html>
