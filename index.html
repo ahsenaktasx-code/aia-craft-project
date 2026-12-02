@@ -262,7 +262,13 @@
       width: 100%;
     }
 
+    /*
+      The photo selectors remain hidden, as in your
+      current website. The six existing photo filenames
+      are still used below.
+    */
     .photo-picker {
+      display: none;
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
@@ -420,6 +426,42 @@
       color: var(--muted);
     }
 
+    .signup-box {
+      margin-bottom: 24px;
+      padding: 16px;
+      border: 1px solid #dce2d7;
+      border-radius: 8px;
+      background: #f1f5ee;
+    }
+
+    .signup-box p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .signup-box a {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .analytics-notice {
+      padding: 14px 20px;
+      border-bottom: 1px solid #e3d9c9;
+      background: #f2eee5;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .analytics-notice p {
+      margin: 0 0 10px;
+    }
+
+    .analytics-notice button {
+      margin: 4px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
     footer {
       padding: 25px 0;
       color: var(--muted);
@@ -465,13 +507,28 @@
         grid-template-columns: 1fr;
       }
     }
- .photo-picker {
-  display: none;
-}
   </style>
 </head>
 
 <body>
+
+  <!-- ANALYTICS PERMISSION NOTICE -->
+
+  <div class="analytics-notice" id="analytics-notice">
+    <p>
+      Bu ders projesi, site kullanımını anlamak için
+      Google Analytics kullanmak istiyor.
+      Katılım isteğe bağlıdır.
+    </p>
+
+    <button type="button" id="analytics-allow">
+      Analize izin ver
+    </button>
+
+    <button type="button" id="analytics-decline">
+      Reddet
+    </button>
+  </div>
 
   <div class="announcement">
     DERS PROJESİ · KONSEPT TESTİ · ÖDEME ALINMAZ
@@ -480,15 +537,17 @@
   <div class="container">
 
     <header>
-
       <a class="logo" href="#" id="logo-link">
         AIA <span>✳</span> Craft Co.
       </a>
 
-      <a class="header-link" href="#kits" id="header-kits-link">
+      <a
+        class="header-link"
+        href="#kits"
+        id="header-kits-link"
+      >
         KİTLERİ İNCELE ↗
       </a>
-
     </header>
 
     <!-- MAIN STORE PAGE -->
@@ -536,15 +595,20 @@
 
         <div class="cards">
 
-          <!-- 1. SERAMIK KITI -->
+          <!-- 1. SERAMİK KİTİ -->
 
           <article class="card">
 
-          <div class="photo-area" id="pottery-photos">
-  <img src="pottery1.jpeg" alt="Seramik kiti fotoğrafı 1">
-  <img src="pottery2.jpeg" alt="Seramik kiti fotoğrafı 2">
-</div>
+            <div class="photo-area" id="pottery-photos">
+              <img
+                src="pottery1.jpeg"
+                alt="Seramik kiti fotoğrafı 1"
+              >
 
+              <img
+                src="pottery2.jpeg"
+                alt="Seramik kiti fotoğrafı 2"
+              >
             </div>
 
             <div class="card-content">
@@ -605,17 +669,20 @@
 
           </article>
 
-          <!-- 2. ORGU KITI -->
+          <!-- 2. ÖRGÜ KİTİ -->
 
           <article class="card">
 
             <div class="photo-area" id="knitting-photos">
+              <img
+                src="knitting1.jpeg"
+                alt="Örgü kiti fotoğrafı 1"
+              >
 
-              <div class="photo-area" id="knitting-photos">
-  <img src="knitting1.jpeg" alt="Örgü kiti fotoğrafı 1">
-  <img src="knitting2.jpeg" alt="Örgü kiti fotoğrafı 2">
-</div>
-
+              <img
+                src="knitting2.jpeg"
+                alt="Örgü kiti fotoğrafı 2"
+              >
             </div>
 
             <div class="card-content">
@@ -675,14 +742,20 @@
 
           </article>
 
-          <!-- 3. BOYAMA KITI -->
+          <!-- 3. BOYAMA KİTİ -->
 
           <article class="card">
 
-          <div class="photo-area" id="painting-photos">
-  <img src="painting1.jpeg" alt="Boyama kiti fotoğrafı 1">
-  <img src="painting2.jpeg" alt="Boyama kiti fotoğrafı 2">
-</div>
+            <div class="photo-area" id="painting-photos">
+              <img
+                src="painting1.jpeg"
+                alt="Boyama kiti fotoğrafı 1"
+              >
+
+              <img
+                src="painting2.jpeg"
+                alt="Boyama kiti fotoğrafı 2"
+              >
             </div>
 
             <div class="card-content">
@@ -792,9 +865,33 @@
 
       <div class="checkout-layout">
 
-        <!-- CONTACT AND DEMO PAYMENT FORM -->
-
         <div class="checkout-card">
+
+          <!-- MICROSOFT FORM LINK -->
+
+          <div class="signup-box">
+
+            <strong>
+              Görüşlerinizi paylaşmak ister misiniz?
+            </strong>
+
+            <p>
+              İsteğe bağlı formu yeni bir sekmede açabilirsiniz.
+              Ödeme alınmaz.
+            </p>
+
+            <a
+              id="signup-form-link"
+              href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eruQyfRRm0O9NpwH-xBBwPsWIgWLLj1Jk9DWgKGjdp5URVY0RzBTRUVHMENZMlM5Mk1CS0ExSjM1WS4u"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Formu aç ↗
+            </a>
+
+          </div>
+
+          <!-- CONTACT AND DEMO PAYMENT FORM -->
 
           <form id="checkout-form">
 
@@ -803,7 +900,7 @@
             <div class="field">
 
               <label for="customer-name">
-                Ad ve soyad
+                Ad ve soyad — isteğe bağlı
               </label>
 
               <input
@@ -812,7 +909,6 @@
                 name="customer-name"
                 placeholder="Adınız ve soyadınız"
                 autocomplete="name"
-                required
               >
 
             </div>
@@ -820,7 +916,7 @@
             <div class="field">
 
               <label for="customer-email">
-                E-posta adresi
+                E-posta adresi — isteğe bağlı
               </label>
 
               <input
@@ -829,7 +925,6 @@
                 name="customer-email"
                 placeholder="ornek@eposta.com"
                 autocomplete="email"
-                required
               >
 
             </div>
@@ -837,7 +932,7 @@
             <div class="field">
 
               <label for="customer-phone">
-                Telefon numarası
+                Telefon numarası — isteğe bağlı
               </label>
 
               <input
@@ -851,8 +946,9 @@
             </div>
 
             <p class="form-note">
-              Bu ön izleme sürümünde iletişim bilgilerin hiçbir
-              sunucuya gönderilmez veya kaydedilmez.
+              Bu sayfadaki iletişim bilgileri sunucuya gönderilmez
+              veya kaydedilmez. Microsoft Formuna girilen bilgiler
+              ise formun yanıtlarında saklanır.
             </p>
 
             <h3>Ödeme bilgileri — örnek</h3>
@@ -957,31 +1053,18 @@
           <h3>Seçim özeti</h3>
 
           <div class="order-row">
-
             <span>Seçilen kit</span>
-
-            <strong id="order-kit">
-              —
-            </strong>
-
+            <strong id="order-kit">—</strong>
           </div>
 
           <div class="order-row">
-
             <span>Konsept test fiyatı</span>
-
-            <strong id="order-price">
-              —
-            </strong>
-
+            <strong id="order-price">—</strong>
           </div>
 
           <div class="order-row total">
-
             <span>Bugün alınacak ödeme</span>
-
             <strong>0 ₺</strong>
-
           </div>
 
           <p class="order-note">
@@ -1013,7 +1096,8 @@
 
       <p>
         Bu yalnızca bir konsept testiydi. Sipariş oluşturulmadı,
-        ödeme alınmadı ve iletişim bilgileriniz kaydedilmedi.
+        ödeme alınmadı ve bu sayfadaki iletişim bilgileriniz
+        kaydedilmedi.
       </p>
 
       <button
@@ -1034,20 +1118,142 @@
 
   <script>
     /*
+      GOOGLE ANALYTICS
+
+      Analytics is loaded only after the visitor clicks
+      "Analize izin ver".
+    */
+
+    const AIA_MEASUREMENT_ID = "G-N0Y0SWKR5Y";
+
+    let aiaAnalyticsAllowed = false;
+    let aiaPriceViewRecorded = false;
+    let aiaPricesVisible = false;
+
+    function aiaTrackEvent(eventName) {
+      if (
+        aiaAnalyticsAllowed &&
+        typeof window.gtag === "function"
+      ) {
+        window.gtag("event", eventName);
+      }
+    }
+
+    function aiaRecordPriceView() {
+      if (!aiaAnalyticsAllowed || aiaPriceViewRecorded) {
+        return;
+      }
+
+      aiaPriceViewRecorded = true;
+      aiaTrackEvent("price_options_viewed");
+    }
+
+    function aiaStartAnalytics() {
+      if (aiaAnalyticsAllowed) {
+        return;
+      }
+
+      aiaAnalyticsAllowed = true;
+
+      window.dataLayer = window.dataLayer || [];
+
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+
+      window.gtag("js", new Date());
+
+      window.gtag("config", AIA_MEASUREMENT_ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+
+      const googleTag = document.createElement("script");
+
+      googleTag.async = true;
+
+      googleTag.src =
+        "https://www.googletagmanager.com/gtag/js?id=" +
+        encodeURIComponent(AIA_MEASUREMENT_ID);
+
+      document.head.appendChild(googleTag);
+
+      if (aiaPricesVisible) {
+        aiaRecordPriceView();
+      }
+    }
+
+    const analyticsNotice =
+      document.getElementById("analytics-notice");
+
+    document
+      .getElementById("analytics-allow")
+      .addEventListener("click", function () {
+        aiaStartAnalytics();
+        analyticsNotice.remove();
+      });
+
+    document
+      .getElementById("analytics-decline")
+      .addEventListener("click", function () {
+        analyticsNotice.remove();
+      });
+
+    /*
+      RECORD WHEN THE KIT SECTION IS VISIBLE
+
+      The event is recorded once per page load,
+      and only if analytics has been allowed.
+    */
+
+    const aiaKitSection = document.getElementById("kits");
+
+    if (aiaKitSection && "IntersectionObserver" in window) {
+      const aiaObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            aiaPricesVisible = entry.isIntersecting;
+
+            if (aiaPricesVisible) {
+              aiaRecordPriceView();
+            }
+          });
+        },
+        {
+          threshold: 0.1
+        }
+      );
+
+      aiaObserver.observe(aiaKitSection);
+    }
+
+    /*
       PAGE ELEMENTS
     */
 
-    const storePage = document.getElementById("store-page");
-    const checkoutPage = document.getElementById("checkout-page");
-    const successPage = document.getElementById("success-page");
+    const storePage =
+      document.getElementById("store-page");
 
-    const kitButtons = document.querySelectorAll(".kit-button");
+    const checkoutPage =
+      document.getElementById("checkout-page");
 
-    const orderKit = document.getElementById("order-kit");
-    const orderPrice = document.getElementById("order-price");
+    const successPage =
+      document.getElementById("success-page");
 
-    const checkoutForm = document.getElementById("checkout-form");
-    const successMessage = document.getElementById("success-message");
+    const kitButtons =
+      document.querySelectorAll(".kit-button");
+
+    const orderKit =
+      document.getElementById("order-kit");
+
+    const orderPrice =
+      document.getElementById("order-price");
+
+    const checkoutForm =
+      document.getElementById("checkout-form");
+
+    const successMessage =
+      document.getElementById("success-message");
 
     const backToStoreButton =
       document.getElementById("back-to-store");
@@ -1055,10 +1261,14 @@
     const returnToStoreButton =
       document.getElementById("return-to-store");
 
-    const logoLink = document.getElementById("logo-link");
+    const logoLink =
+      document.getElementById("logo-link");
 
     const headerKitsLink =
       document.getElementById("header-kits-link");
+
+    const signupFormLink =
+      document.getElementById("signup-form-link");
 
     let selectedKitName = "";
     let selectedKitPrice = "";
@@ -1092,16 +1302,31 @@
     }
 
     /*
-      KIT SELECTION
-
-      Each button sends its own kit name and price
-      to the checkout summary.
+      KIT SELECTION AND CLICK TRACKING
     */
 
     kitButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         selectedKitName = button.dataset.kit;
         selectedKitPrice = button.dataset.price;
+
+        /*
+          A person clicking a kit has viewed the kit section.
+          These events are only sent if analytics was allowed.
+        */
+        aiaRecordPriceView();
+
+        if (selectedKitName === "Seramik Kiti") {
+          aiaTrackEvent("pottery_kit_clicked");
+        } else if (selectedKitName === "Örgü Kiti") {
+          aiaTrackEvent("knitting_kit_clicked");
+        } else if (
+          selectedKitName === "İki Kişilik Boyama Kiti"
+        ) {
+          aiaTrackEvent("painting_kit_clicked");
+        }
+
+        aiaTrackEvent("any_kit_clicked");
 
         orderKit.textContent = selectedKitName;
         orderPrice.textContent = selectedKitPrice;
@@ -1111,14 +1336,27 @@
     });
 
     /*
+      FORM LINK TRACKING
+
+      This records that the link was clicked.
+      It does not confirm that the form was submitted.
+    */
+
+    signupFormLink.addEventListener("click", function () {
+      aiaTrackEvent("signup_form_opened");
+    });
+
+    /*
       COMPLETE THE DEMO
 
-      No information is sent to a server.
-      No payment is created or processed.
+      The contact fields on this page are not sent
+      to a server. No payment is created or processed.
     */
 
     checkoutForm.addEventListener("submit", function (event) {
       event.preventDefault();
+
+      aiaTrackEvent("mock_checkout_completed");
 
       successMessage.textContent =
         "Seçtiğiniz ürün: " +
@@ -1126,7 +1364,6 @@
         " · Gösterilen test fiyatı: " +
         selectedKitPrice;
 
-      // Clear contact fields from the form after completion.
       checkoutForm.reset();
 
       showSuccess();
@@ -1136,9 +1373,15 @@
       RETURN BUTTONS
     */
 
-    backToStoreButton.addEventListener("click", showStore);
+    backToStoreButton.addEventListener(
+      "click",
+      showStore
+    );
 
-    returnToStoreButton.addEventListener("click", showStore);
+    returnToStoreButton.addEventListener(
+      "click",
+      showStore
+    );
 
     logoLink.addEventListener("click", function (event) {
       event.preventDefault();
@@ -1160,8 +1403,9 @@
     /*
       PHOTO SELECTORS
 
-      Each selector controls only its own kit card.
-      Select up to two photos for each product.
+      These controls are hidden by the CSS, as in your
+      original code. They remain available if you decide
+      to show them later.
     */
 
     function connectPhotoPicker(inputId, photoAreaId, kitName) {
@@ -1171,7 +1415,6 @@
       let currentPhotoUrls = [];
 
       input.addEventListener("change", function () {
-        // Release previous preview images.
         currentPhotoUrls.forEach(function (url) {
           URL.revokeObjectURL(url);
         });
@@ -1185,6 +1428,7 @@
           const placeholder = document.createElement("div");
 
           placeholder.className = "photo-placeholder";
+
           placeholder.textContent =
             kitName + " fotoğrafları burada görünecek.";
 
@@ -1204,7 +1448,6 @@
           const image = document.createElement("img");
 
           image.src = imageUrl;
-
           image.alt =
             kitName + " fotoğrafı " + (index + 1);
 
@@ -1231,349 +1474,6 @@
       "Boyama Kiti"
     );
   </script>
-
-<!-- AIA MOCK-SALE TRACKING AND EMAIL SIGNUP -->
-
-<script>
-  /*
-    SETUP: REPLACE THESE TWO VALUES
-
-    1. Replace G-N0Y0SWKR5Y with your Google Analytics
-       Measurement ID.
-
-    2. Replace PASTE_GOOGLE_FORM_LINK_HERE with the
-       responder link from your published Google Form.
-
-    Keep the quotation marks.
-  */
-
-  const AIA_MEASUREMENT_ID = "G-N0Y0SWKR5Y";
-
-  const AIA_SIGNUP_FORM_URL =
-    "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=eruQyfRRm0O9NpwH-xBBwPsWIgWLLj1Jk9DWgKGjdp5URVY0RzBTRUVHMENZMlM5Mk1CS0ExSjM1WS4u";
-
-
-  /*
-    TRACKING STATE
-
-    Analytics is not loaded until a visitor chooses
-    to allow it.
-  */
-
-  let aiaAnalyticsAllowed = false;
-  let aiaPriceViewRecorded = false;
-  let aiaPricesVisible = false;
-
-
-  /*
-    SEND AN EVENT
-
-    Only product and interaction information is sent.
-    Names, email addresses, phone numbers, and payment
-    information are not sent to Google Analytics.
-  */
-
-  function aiaTrackEvent(eventName) {
-    if (
-      aiaAnalyticsAllowed &&
-      typeof window.gtag === "function"
-    ) {
-      window.gtag("event", eventName);
-    }
-  }
-
-
-  /*
-    LOAD GOOGLE ANALYTICS AFTER PERMISSION
-  */
-
-  function aiaStartAnalytics() {
-    if (aiaAnalyticsAllowed) {
-      return;
-    }
-
-    if (
-      AIA_MEASUREMENT_ID === "G-N0Y0SWKR5Y" ||
-      !AIA_MEASUREMENT_ID.startsWith("G-")
-    ) {
-      alert(
-        "Google Analytics Measurement ID henüz eklenmedi."
-      );
-      return;
-    }
-
-    aiaAnalyticsAllowed = true;
-
-    window.dataLayer = window.dataLayer || [];
-
-    window.gtag = function () {
-      window.dataLayer.push(arguments);
-    };
-
-    window.gtag("js", new Date());
-
-    window.gtag("config", AIA_MEASUREMENT_ID, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-
-    const googleTag = document.createElement("script");
-
-    googleTag.async = true;
-
-    googleTag.src =
-      "https://www.googletagmanager.com/gtag/js?id=" +
-      encodeURIComponent(AIA_MEASUREMENT_ID);
-
-    document.head.appendChild(googleTag);
-
-    // If the prices are already visible when permission
-    // is given, record the view at that point.
-    if (aiaPricesVisible) {
-      aiaRecordPriceView();
-    }
-  }
-
-
-  /*
-    RECORD THE PRICE-SECTION VIEW ONCE PER PAGE LOAD
-  */
-
-  function aiaRecordPriceView() {
-    if (
-      !aiaAnalyticsAllowed ||
-      aiaPriceViewRecorded
-    ) {
-      return;
-    }
-
-    aiaPriceViewRecorded = true;
-
-    aiaTrackEvent("price_options_viewed");
-  }
-
-
-  /*
-    ADD AN ANALYTICS CHOICE
-
-    Visitors can allow or decline analytics.
-    The choice is asked again on a fresh page load.
-  */
-
-  const aiaNotice = document.createElement("div");
-
-  aiaNotice.style.background = "#f2eee5";
-  aiaNotice.style.borderBottom = "1px solid #e3d9c9";
-  aiaNotice.style.padding = "14px 20px";
-  aiaNotice.style.textAlign = "center";
-  aiaNotice.style.fontSize = "14px";
-
-  const aiaNoticeText = document.createElement("p");
-
-  aiaNoticeText.textContent =
-    "Bu ders projesi, site kullanımını anlamak için " +
-    "Google Analytics kullanmak istiyor. " +
-    "Katılım isteğe bağlıdır.";
-
-  aiaNoticeText.style.margin = "0 0 10px";
-
-  const aiaAllowButton = document.createElement("button");
-
-  aiaAllowButton.type = "button";
-  aiaAllowButton.textContent = "Analize izin ver";
-  aiaAllowButton.style.margin = "4px";
-  aiaAllowButton.style.padding = "8px 14px";
-  aiaAllowButton.style.cursor = "pointer";
-
-  const aiaDeclineButton = document.createElement("button");
-
-  aiaDeclineButton.type = "button";
-  aiaDeclineButton.textContent = "Reddet";
-  aiaDeclineButton.style.margin = "4px";
-  aiaDeclineButton.style.padding = "8px 14px";
-  aiaDeclineButton.style.cursor = "pointer";
-
-  aiaNotice.appendChild(aiaNoticeText);
-  aiaNotice.appendChild(aiaAllowButton);
-  aiaNotice.appendChild(aiaDeclineButton);
-
-  document.body.prepend(aiaNotice);
-
-  aiaAllowButton.addEventListener("click", function () {
-    aiaStartAnalytics();
-
-    // Remove the notice only if setup succeeded.
-    if (aiaAnalyticsAllowed) {
-      aiaNotice.remove();
-    }
-  });
-
-  aiaDeclineButton.addEventListener("click", function () {
-    // No analytics is loaded after declining.
-    aiaNotice.remove();
-  });
-
-
-  /*
-    DETECT WHEN THE KIT SECTION IS VISIBLE
-  */
-
-  const aiaKitSection = document.getElementById("kits");
-
-  if (aiaKitSection && "IntersectionObserver" in window) {
-    const aiaObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          aiaPricesVisible = entry.isIntersecting;
-
-          if (aiaPricesVisible) {
-            aiaRecordPriceView();
-          }
-        });
-      },
-      {
-        threshold: 0.1
-      }
-    );
-
-    aiaObserver.observe(aiaKitSection);
-  }
-
-
-  /*
-    RECORD WHICH KIT BUTTON WAS CLICKED
-
-    These event names do not contain personal information.
-  */
-
-  document
-    .querySelectorAll(".kit-button")
-    .forEach(function (button) {
-      button.addEventListener("click", function () {
-        // Someone clicking a visible kit has viewed
-        // the price section.
-        aiaRecordPriceView();
-
-        const kitName = button.dataset.kit;
-
-        if (kitName === "Seramik Kiti") {
-          aiaTrackEvent("pottery_kit_clicked");
-        } else if (kitName === "Örgü Kiti") {
-          aiaTrackEvent("knitting_kit_clicked");
-        } else if (
-          kitName === "İki Kişilik Boyama Kiti"
-        ) {
-          aiaTrackEvent("painting_kit_clicked");
-        }
-
-        aiaTrackEvent("any_kit_clicked");
-      });
-    });
-
-
-  /*
-    RECORD MOCK CHECKOUT COMPLETION
-
-    This records only the button action.
-    It does not record the entered contact details.
-  */
-
-  const aiaCheckoutForm =
-    document.getElementById("checkout-form");
-
-  if (aiaCheckoutForm) {
-    aiaCheckoutForm.addEventListener("submit", function () {
-      aiaTrackEvent("mock_checkout_completed");
-    });
-  }
-
-
-  /*
-    MAKE CONTACT DETAILS OPTIONAL
-
-    The existing checkout form does not save contact
-    details. The Google Form is the separate signup method.
-  */
-
-  const aiaNameField =
-    document.getElementById("customer-name");
-
-  const aiaEmailField =
-    document.getElementById("customer-email");
-
-  if (aiaNameField) {
-    aiaNameField.required = false;
-  }
-
-  if (aiaEmailField) {
-    aiaEmailField.required = false;
-  }
-
-
-  /*
-    ADD THE GOOGLE FORM LINK TO THE CHECKOUT PAGE
-  */
-
-  const aiaCheckoutCard =
-    document.querySelector(".checkout-card");
-
-  let aiaSignupUrlIsValid = false;
-
-  try {
-    const parsedUrl = new URL(AIA_SIGNUP_FORM_URL);
-
-    aiaSignupUrlIsValid =
-      parsedUrl.protocol === "https:";
-  } catch (error) {
-    aiaSignupUrlIsValid = false;
-  }
-
-  if (aiaCheckoutCard && aiaSignupUrlIsValid) {
-    const signupBox = document.createElement("div");
-
-    signupBox.style.background = "#f1f5ee";
-    signupBox.style.border = "1px solid #dce2d7";
-    signupBox.style.borderRadius = "8px";
-    signupBox.style.padding = "16px";
-    signupBox.style.marginBottom = "24px";
-
-    const signupHeading = document.createElement("strong");
-
-    signupHeading.textContent =
-      "Ürünler hakkında haber almak ister misiniz?";
-
-    const signupText = document.createElement("p");
-
-    signupText.textContent =
-      "İsteğe bağlı kısa formu doldurarak " +
-      "e-posta güncellemelerine kaydolabilirsiniz. " +
-      "Ödeme alınmaz.";
-
-    const signupLink = document.createElement("a");
-
-    signupLink.href = AIA_SIGNUP_FORM_URL;
-    signupLink.target = "_blank";
-    signupLink.rel = "noopener noreferrer";
-
-    signupLink.textContent =
-      "Güncellemeler için formu aç ↗";
-
-    signupLink.style.color = "#314b39";
-    signupLink.style.fontWeight = "bold";
-
-    signupLink.addEventListener("click", function () {
-      aiaTrackEvent("signup_form_opened");
-    });
-
-    signupBox.appendChild(signupHeading);
-    signupBox.appendChild(signupText);
-    signupBox.appendChild(signupLink);
-
-    aiaCheckoutCard.prepend(signupBox);
-  }
-</script>
-
-<!-- END AIA MOCK-SALE TRACKING -->
 
 </body>
 </html>
